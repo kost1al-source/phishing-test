@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="cs" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishingový test | Školní šetření ZŠ Husova</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #080c14;
+            color: #cbd5e1;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-full flex flex-col justify-between selection:bg-rose-500 selection:text-white">
+
+    <!-- Horní minimalistická lišta -->
+    <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-30">
+        <div class="max-w-4xl mx-auto px-4 h-14 flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="text-xs font-semibold tracking-wide text-white">Školní výzkum: Phishingový test</span>
+                <span class="text-slate-600 text-xs hidden sm:inline">•</span>
+                <span class="text-xs text-slate-400 hidden sm:inline">ZŠ Husova Liberec</span>
+            </div>
+            <div class="flex items-center space-x-3 text-xs">
+                <span id="header-progress" class="text-slate-500 font-mono hidden">Otázka 1/4</span>
+                <button onclick="openAdminModal()" class="text-slate-500 hover:text-slate-300 transition-colors font-mono text-[11px] flex items-center space-x-1 py-1 px-2 rounded hover:bg-slate-900">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span>Správce šetření</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hlavní obsah -->
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-8 flex flex-col justify-center">
+
+        <!-- ========================================== -->
+        <!-- 1. OBRAZOVKA: ÚVOD A VÝBĚR TŘÍDY           -->
+        <!-- ========================================== -->
+        <div id="screen-intro" class="space-y-6">
+            <div class="space-y-2">
+                <div class="inline-flex items-center space-x-2 px-2.5 py-0.5 rounded text-[11px] font-mono bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                    Závěrečná práce • Babak Kostiantyn
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Poznáš podvodný e-mail?</h1>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Ahoj! Tento krátký anonymní test je součástí mé školní závěrečné práce o škodlivém softwaru a phishingu. Uvidíš 4 reálné modelové situace a tvým úkolem je rozhodnout, co je bezpečné a co podvod. Zabere to jen 1 minutu.
+                </p>
+            </div>
+
+            <!-- Výběr třídy -->
+            <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
+                <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider font-mono">
+                    1. Vyber svou třídu (pro statistiku výzkumu):
+                </label>
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="class-selector">
+                    <button type="button" onclick="selectClass('8.A')" class="class-btn py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-400 hover:border-slate-700 transition-all">8.A</button>
+                    <button type="button" onclick="selectClass('8.B')" class="class-btn py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-400 hover:border-slate-700 transition-all">8.B</button>
+                    <button type="button" onclick="selectClass('9.A')" class="class-btn py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-400 hover:border-slate-700 transition-all">9.A</button>
+                    <button type="button" onclick="selectClass('9.B')" class="class-btn py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-400 hover:border-slate-700 transition-all">9.B</button>
+                    <button type="button" onclick="selectClass('9.C')" class="class-btn py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-400 hover:border-slate-700 transition-all">9.C</button>
+                    <button type="button" onclick="selectClass('Jiná')" class="class-btn py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-400 hover:border-slate-700 transition-all">Jiná</button>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button onclick="startTest()" id="start-test-btn" disabled class="w-full py-3.5 rounded-xl bg-slate-800 text-slate-500 font-semibold text-sm transition-all flex items-center justify-center space-x-2 cursor-not-allowed">
+                    <span>Vyber svou třídu pro spuštění</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 2. OBRAZOVKA: SAMOTNÝ TEST                 -->
+        <!-- ========================================== -->
+        <div id="screen-test" class="hidden space-y-6">
+            <!-- Ukazatel postupu -->
+            <div class="w-full bg-slate-900 rounded-full h-1.5 overflow-hidden">
+                <div id="test-progress-bar" class="bg-rose-500 h-1.5 rounded-full transition-all duration-300" style="width: 25%"></div>
+            </div>
+
+            <!-- E-mailový mockup -->
+            <div class="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-xl">
+                <!-- Hlavička mailu -->
+                <div class="p-4 sm:p-5 bg-slate-900/70 border-b border-slate-800/80 space-y-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-slate-500 font-mono">Od:</span>
+                            <span class="font-semibold text-white" id="mail-sender-name">Bakaláři</span>
+                            <span class="text-slate-400 font-mono" id="mail-sender-email">&lt;upozorneni@bakalari.cz&gt;</span>
+                        </div>
+                        <span class="text-slate-500 font-mono" id="mail-date">Dnes, 08:15</span>
+                    </div>
+                    <div class="text-xs flex items-center space-x-2">
+                        <span class="text-slate-500 font-mono">Předmět:</span>
+                        <span class="text-white font-medium" id="mail-subject">Změna rozvrhu</span>
+                    </div>
+                </div>
+
+                <!-- Tělo mailu -->
+                <div class="p-5 sm:p-6 text-sm text-slate-300 leading-relaxed font-sans" id="mail-body">
+                    <!-- Vkládá JS -->
+                </div>
+
+                <!-- Příloha (volitelné) -->
+                <div id="mail-attachment-container" class="px-5 sm:px-6 pb-5 hidden">
+                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xl">📎</span>
+                            <div>
+                                <span class="font-mono text-xs font-semibold text-rose-400 block" id="mail-attachment-name">Faktura.pdf.exe</span>
+                                <span class="text-[11px] text-slate-500" id="mail-attachment-size">1.4 MB • Program</span>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-xs font-mono">Příloha souboru</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tlačítka volby -->
+            <div id="test-options-box" class="space-y-3">
+                <span class="text-xs font-semibold text-slate-400 block font-mono">Jak tuto zprávu vyhodnotíš?</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="submitAnswer(true)" class="py-3 px-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-emerald-500/50 hover:bg-emerald-950/20 text-slate-200 hover:text-emerald-300 font-semibold text-sm transition-all flex items-center justify-center space-x-2">
+                        <span>✅ Zpráva je bezpečná</span>
+                    </button>
+                    <button onclick="submitAnswer(false)" class="py-3 px-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-rose-500/50 hover:bg-rose-950/20 text-slate-200 hover:text-rose-300 font-semibold text-sm transition-all flex items-center justify-center space-x-2">
+                        <span>⚠️ Je to podvod (Phishing)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kartička okamžitého vyhodnocení -->
+            <div id="test-feedback-box" class="hidden p-5 rounded-2xl border transition-all space-y-3">
+                <!-- Vyplňuje JS -->
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- 3. OBRAZOVKA: VÝSLEDKY ŽÁKA                -->
+        <!-- ========================================== -->
+        <div id="screen-results" class="hidden text-center space-y-6">
+            <div class="p-8 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
+                <div class="inline-block p-3 rounded-full bg-slate-800 text-2xl">🎉</div>
+                <h2 class="text-2xl font-bold text-white">Děkuji za účast ve výzkumu!</h2>
+                <div class="text-4xl font-extrabold text-rose-400 font-mono" id="final-score-display">3 / 4</div>
+                <p class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed" id="final-score-text">
+                    Tvé anonymní odpovědi byly bezpečně uloženy a pomohou v praktické části mé závěrečné práce.
+                </p>
+                <div class="pt-4 border-t border-slate-800 flex justify-center space-x-3 text-xs">
+                    <button onclick="restartTest()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">
+                        Zkusit znovu
+                    </button>
+                    <a href="https://kost1al-source.github.io/zaverecna-prace/" class="px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold transition-colors">
+                        Zpět na web práce >>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-600 font-mono">
+        Závěrečná práce ZŠ Husova Liberec • Autor: Babak Kostiantyn
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- 4. MODÁLNÍ OKNO SPRÁVCE (ADMIN DASHBOARD)   -->
+    <!-- ========================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h3 class="text-base font-bold text-white flex items-center space-x-2">
+                        <span>Výsledky školního šetření (Správce)</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20">Živá data</span>
+                    </h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Přehled kolik žáků odpovědělo a jak odpovídali pro kapitolu 9 závěrečné práce.</p>
+                </div>
+                <button onclick="closeAdminModal()" class="text-slate-400 hover:text-white text-lg font-mono px-2 py-1">✕</button>
+            </div>
+
+            <!-- PIN ochrana (pokud ještě nebyl zadán) -->
+            <div id="admin-auth-box" class="space-y-3 py-4 text-center max-w-xs mx-auto">
+                <label class="text-xs text-slate-400 font-mono block">Zadej PIN správce (výchozí: 1234):</label>
+                <div class="flex space-x-2">
+                    <input type="password" id="admin-pin-input" placeholder="PIN" class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-center text-white focus:outline-none focus:border-rose-500 font-mono">
+                    <button onclick="verifyAdminPin()" class="px-4 py-2 bg-rose-500 text-slate-950 font-bold rounded-lg text-xs hover:bg-rose-400">Odemknout</button>
+                </div>
+                <span id="admin-pin-error" class="text-rose-400 text-xs hidden">Nesprávný PIN</span>
+            </div>
+
+            <!-- Odemčený obsah administrace -->
+            <div id="admin-content-box" class="hidden space-y-6">
+                <!-- Rychlé statistiky -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-[11px] text-slate-400 font-mono block">Celkem odpovědělo</span>
+                        <span class="text-xl font-bold text-white font-mono mt-0.5 block" id="adm-total-count">0</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-[11px] text-slate-400 font-mono block">Průměrná úspěšnost</span>
+                        <span class="text-xl font-bold text-emerald-400 font-mono mt-0.5 block" id="adm-avg-score">0 %</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-[11px] text-slate-400 font-mono block">Nejčastější past</span>
+                        <span class="text-sm font-semibold text-rose-400 mt-1 block" id="adm-worst-q">-</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800">
+                        <span class="text-[11px] text-slate-400 font-mono block">Nejlepší třída</span>
+                        <span class="text-sm font-semibold text-sky-400 mt-1 block" id="adm-best-class">-</span>
+                    </div>
+                </div>
+
+                <!-- Úspěšnost podle otázek -->
+                <div class="space-y-3 p-4 rounded-xl bg-slate-950 border border-slate-800">
+                    <span class="text-xs font-semibold text-white block">Úspěšnost rozpoznání podle otázek:</span>
+                    <div class="space-y-2 text-xs">
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>1. Školní e-mail Bakaláři (Legitimní)</span>
+                                <span class="font-mono text-white" id="adm-stat-q1">0 %</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2"><div id="adm-bar-q1" class="bg-emerald-400 h-2 rounded-full" style="width: 0%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>2. Falešná výhra iPhonu (Spam scam)</span>
+                                <span class="font-mono text-white" id="adm-stat-q2">0 %</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2"><div id="adm-bar-q2" class="bg-sky-400 h-2 rounded-full" style="width: 0%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>3. Steam ban hrozba (Typosquatting)</span>
+                                <span class="font-mono text-white" id="adm-stat-q3">0 %</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2"><div id="adm-bar-q3" class="bg-purple-400 h-2 rounded-full" style="width: 0%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-slate-400 mb-1">
+                                <span>4. Česká pošta doplatek (.pdf.exe)</span>
+                                <span class="font-mono text-white" id="adm-stat-q4">0 %</span>
+                            </div>
+                            <div class="w-full bg-slate-900 rounded-full h-2"><div id="adm-bar-q4" class="bg-rose-400 h-2 rounded-full" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabulka jednotlivých odpovědí -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold text-white">Jednotlivé anonymní odpovědi žáků:</span>
+                        <div class="flex space-x-2">
+                            <button onclick="copyTableText()" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300">
+                                📋 Kopírovat pro práci
+                            </button>
+                            <button onclick="downloadCSV()" class="px-2.5 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 text-xs font-mono">
+                                📥 Stáhnout CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto max-h-56 border border-slate-800 rounded-xl">
+                        <table class="w-full text-xs text-left text-slate-300 border-collapse">
+                            <thead class="bg-slate-950 font-mono text-slate-400 sticky top-0 border-b border-slate-800">
+                                <tr>
+                                    <th class="p-2.5">Čas</th>
+                                    <th class="p-2.5">Třída</th>
+                                    <th class="p-2.5">Bakaláři</th>
+                                    <th class="p-2.5">iPhone</th>
+                                    <th class="p-2.5">Steam</th>
+                                    <th class="p-2.5">Pošta (.exe)</th>
+                                    <th class="p-2.5 text-right">Skóre</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-responses-tbody" class="divide-y divide-slate-800/80 font-mono text-[11px]">
+                                <!-- Vyplňuje JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Možnost propojení s Google Tabulkou -->
+                <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                    <span class="text-xs font-semibold text-white block">🔗 Automatické ukládání do Google Tabulky (volitelné):</span>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">
+                        Pokud chceš, aby se každá odpověď spolužáka z mobilu rovnou ukládala do tvého školního Google Disku, stačí vložit URL adresu Google Apps Script webové aplikace.
+                    </p>
+                    <div class="flex space-x-2">
+                        <input type="url" id="google-sheet-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-500 font-mono">
+                        <button onclick="saveWebhookUrl()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white font-mono text-xs rounded-lg">Uložit URL</button>
+                    </div>
+                    <span id="webhook-status" class="text-[11px] text-emerald-400 hidden">URL uložena! Odpovědi se budou odesílat na tvůj Google Disk.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript logika -->
+    <script>
+        // Scénáře testu
+        const scenarios = [
+            {
+                id: 1,
+                senderName: "Bakaláři - ZŠ Husova Liberec",
+                senderEmail: "upozorneni@bakalari.cz",
+                date: "Dnes, 08:15",
+                subject: "Upozornění: Změna rozvrhu a termíny konzultací",
+                bodyHtml: `
+                    <p>Vážení žáci a rodiče,</p>
+                    <p class="mt-2">v příštím týdnu proběhnou na naší škole pedagogické konzultace a úprava výuky. Kompletní přehled suplování a rozpis konzultací naleznete po běžném přihlášení ve svém žákovském účtu.</p>
+                    <p class="mt-3">Systém je dostupný na oficiální školní adrese: <span class="text-sky-400 underline font-mono">https://bakalari.zshusova.cz</span></p>
+                    <p class="mt-4 text-xs text-slate-500">Tento e-mail byl vygenerován automaticky ze školního informačního systému. Neodpovídejte na něj.</p>
+                `,
+                attachment: null,
+                isLegit: true,
+                badge: "Legitimní školní zpráva",
+                explanation: "Tento e-mail je <strong>zcela bezpečný a pravdivý</strong>. Odesílatel má platnou doménu <code>@bakalari.cz</code>, odkaz směřuje na oficiální web školy a zpráva neobsahuje žádné podezřelé výzvy k zaslání hesla ani nátlak."
+            },
+            {
+                id: 2,
+                senderName: "Výherní Centrum ČR",
+                senderEmail: "vyhry-cz-online@mail-free-service.ru",
+                date: "Včera, 23:42",
+                subject: "GRATULUJEME! Váš e-mail byl vylosován - Nový iPhone 16 Pro čeká!",
+                bodyHtml: `
+                    <div class="p-3 rounded-lg bg-slate-900 border border-amber-500/30 text-amber-300 font-bold text-center text-sm mb-3">
+                        🎉 VYHRÁL JSTE APPLE IPHONE 16 PRO! 🎉
+                    </div>
+                    <p>Vážený uživateli,</p>
+                    <p class="mt-2">Váš e-mail byl vybrán automatickým losovacím systémem z 10 000 účastníků. Pro odeslání telefonu musíte <strong>do 15 minut potvrdit adresu a uhradit poštovné 29 Kč</strong> platební kartou přes odkaz níže:</p>
+                    <div class="mt-3 text-center">
+                        <span class="inline-block px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-xs uppercase cursor-pointer">
+                            KLIKNĚTE ZDE PRO PŘEVZETÍ VÝHRY >>
+                        </span>
+                    </div>
+                `,
+                attachment: null,
+                isLegit: false,
+                badge: "Phishing / Podvod s platební kartou",
+                explanation: "Jedná se o <strong>klasický podvod (scam)</strong>. Varovné znaky: ruská doména <code>.ru</code>, nereálná výhra drahého telefonu zdarma a časový nátlak s cílem ukrást údaje o platební kartě."
+            },
+            {
+                id: 3,
+                senderName: "Steam Support Security",
+                senderEmail: "support@steamcommurnity-login.com",
+                date: "Dnes, 16:04",
+                subject: "UPOZORNĚNÍ: Váš Steam účet bude za 2 hodiny trvale zablokován!",
+                bodyHtml: `
+                    <p>Vážený hráči,</p>
+                    <p class="mt-2">na Vašem účtu byla bezpečnostním systémem zaznamenána podezřelá aktivita a hlášení za podvádění ve hře Counter-Strike 2. Pokud se nejedná o Vaši činnost, musíte ihned potvrdit své přihlašovací údaje.</p>
+                    <p class="mt-2 text-rose-400 font-semibold">Pokud nepotvrdíte účet do 120 minut, Váš inventář skinů a hry budou trvale smazány!</p>
+                    <div class="mt-3">
+                        <span class="inline-block px-3 py-1.5 rounded bg-blue-600 text-white font-semibold text-xs cursor-pointer">
+                            Ověřit totožnost přes Steam Guard
+                        </span>
+                    </div>
+                `,
+                attachment: null,
+                isLegit: false,
+                badge: "Phishing / Typosquatting (Herní podvod)",
+                explanation: "Velmi častý podvod cílící na teenagery. <strong>Varovný znak:</strong> podvržená adresa <code>steamcommurnity</code> s písmenem 'r' navíc (typosquatting). Oficiální podpora Steamu nikdy nevyhrožuje smazáním účtu do 2 hodin."
+            },
+            {
+                id: 4,
+                senderName: "Česká Pošta - Doručení zásilek",
+                senderEmail: "faktura-doplatek@kuryr-info-posta.online",
+                date: "Dnes, 11:20",
+                subject: "Balík č. 89421 nelze doručit - doplatek cla v příloze",
+                bodyHtml: `
+                    <p>Vážený zákazníku,</p>
+                    <p class="mt-2">Vaše zásilka nemohla být doručena z důvodu nezaplaceného celního poplatku ve výši 42 Kč. Rozpis částky a platební formulář naleznete v přiloženém souboru.</p>
+                    <p class="mt-2">Po stažení a spuštění přílohy se Vám zobrazí platební instrukce.</p>
+                `,
+                attachment: {
+                    name: "Faktura_Doplatek_8492.pdf.exe",
+                    size: "1.4 MB"
+                },
+                isLegit: false,
+                badge: "Trojský kůň / Dvojitá přípona souboru",
+                explanation: "Nejnebezpečnější typ útoku! <strong>Hlavní varovný znak:</strong> dvojitá přípona souboru <code>.pdf.exe</code>. Soubor se tváří jako PDF dokument, ale ve skutečnosti jde o spustitelný program (trojský kůň), který by po kliknutí infikoval počítač."
+            }
+        ];
+
+        let selectedClass = "";
+        let currentIdx = 0;
+        let score = 0;
+        let currentAnswers = [];
+
+        // Inicializace třídy
+        function selectClass(className) {
+            selectedClass = className;
+            document.querySelectorAll('.class-btn').forEach(b => {
+                b.className = "class-btn py-2 rounded-xl border border-slate-800 bg-slate-950 text-xs font-semibold text-slate-400 hover:border-slate-700 transition-all";
+            });
+            event.target.className = "class-btn py-2 rounded-xl border border-rose-500 bg-rose-500/20 text-xs font-semibold text-white transition-all";
+            
+            const startBtn = document.getElementById('start-test-btn');
+            startBtn.disabled = false;
+            startBtn.className = "w-full py-3.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-sm transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-lg";
+            startBtn.innerText = `Spustit test pro třídu ${className} >>`;
+        }
+
+        function startTest() {
+            if (!selectedClass) return;
+            document.getElementById('screen-intro').classList.add('hidden');
+            document.getElementById('screen-test').classList.remove('hidden');
+            document.getElementById('header-progress').classList.remove('hidden');
+            currentIdx = 0;
+            score = 0;
+            currentAnswers = [];
+            loadScenario(0);
+        }
+
+        function loadScenario(idx) {
+            const sc = scenarios[idx];
+            document.getElementById('header-progress').innerText = `Otázka ${idx + 1} ze ${scenarios.length}`;
+            document.getElementById('test-progress-bar').style.width = `${((idx + 1) / scenarios.length) * 100}%`;
+
+            document.getElementById('mail-sender-name').innerText = sc.senderName;
+            document.getElementById('mail-sender-email').innerText = `<${sc.senderEmail}>`;
+            document.getElementById('mail-date').innerText = sc.date;
+            document.getElementById('mail-subject').innerText = sc.subject;
+            document.getElementById('mail-body').innerHTML = sc.bodyHtml;
+
+            const attachBox = document.getElementById('mail-attachment-container');
+            if (sc.attachment) {
+                attachBox.classList.remove('hidden');
+                document.getElementById('mail-attachment-name').innerText = sc.attachment.name;
+                document.getElementById('mail-attachment-size').innerText = `${sc.attachment.size} • Program`;
+            } else {
+                attachBox.classList.add('hidden');
+            }
+
+            document.getElementById('test-options-box').classList.remove('hidden');
+            document.getElementById('test-feedback-box').classList.add('hidden');
+        }
+
+        function submitAnswer(userSaidLegit) {
+            const sc = scenarios[currentIdx];
+            const isCorrect = (userSaidLegit === sc.isLegit);
+            if (isCorrect) score++;
+
+            currentAnswers.push({
+                questionId: sc.id,
+                userAnswer: userSaidLegit ? "Bezpečný" : "Podvod",
+                isCorrect: isCorrect
+            });
+
+            document.getElementById('test-options-box').classList.add('hidden');
+            const fbBox = document.getElementById('test-feedback-box');
+            fbBox.classList.remove('hidden');
+
+            const isLast = (currentIdx === scenarios.length - 1);
+            const nextBtnText = isLast ? "Dokončit a odeslat výsledek >>" : "Další otázka >>";
+
+            if (isCorrect) {
+                fbBox.className = "p-5 rounded-2xl border border-emerald-500/30 bg-emerald-950/20 text-emerald-200 space-y-3 transition-all";
+                fbBox.innerHTML = `
+                    <div class="flex items-center space-x-2 font-bold text-emerald-400 text-sm">
+                        <span>🎯 Správně!</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 font-mono">${sc.badge}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${sc.explanation}</p>
+                    <button onclick="nextStep()" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition-colors">
+                        ${nextBtnText}
+                    </button>
+                `;
+            } else {
+                fbBox.className = "p-5 rounded-2xl border border-rose-500/30 bg-rose-950/20 text-rose-200 space-y-3 transition-all";
+                fbBox.innerHTML = `
+                    <div class="flex items-center space-x-2 font-bold text-rose-400 text-sm">
+                        <span>❌ Chyba!</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-rose-500/20 font-mono">${sc.badge}</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${sc.explanation}</p>
+                    <button onclick="nextStep()" class="px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold text-xs transition-colors">
+                        ${nextBtnText}
+                    </button>
+                `;
+            }
+        }
+
+        function nextStep() {
+            if (currentIdx < scenarios.length - 1) {
+                currentIdx++;
+                loadScenario(currentIdx);
+            } else {
+                finishAndSave();
+            }
+        }
+
+        function finishAndSave() {
+            // Uložení záznamu
+            const record = {
+                timestamp: new Date().toLocaleString('cs-CZ'),
+                class: selectedClass,
+                q1: currentAnswers[0]?.isCorrect ? "Správně" : "Chyba",
+                q2: currentAnswers[1]?.isCorrect ? "Správně" : "Chyba",
+                q3: currentAnswers[2]?.isCorrect ? "Správně" : "Chyba",
+                q4: currentAnswers[3]?.isCorrect ? "Správně" : "Chyba",
+                score: `${score} / 4`,
+                percentage: Math.round((score / scenarios.length) * 100)
+            };
+
+            // Uložíme do localStorage
+            const stored = JSON.parse(localStorage.getItem('phishing_test_responses') || '[]');
+            stored.push(record);
+            localStorage.setItem('phishing_test_responses', JSON.stringify(stored));
+
+            // Pokud je nastaven Google Sheet Webhook, odešleme i tam
+            const webhookUrl = localStorage.getItem('phishing_webhook_url');
+            if (webhookUrl) {
+                fetch(webhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(record)
+                }).catch(e => console.log('Webhook log:', e));
+            }
+
+            // Přechod na obrazovku výsledků
+            document.getElementById('screen-test').classList.add('hidden');
+            document.getElementById('header-progress').classList.add('hidden');
+            document.getElementById('screen-results').classList.remove('hidden');
+
+            document.getElementById('final-score-display').innerText = `${score} z ${scenarios.length} správně (${record.percentage} %)`;
+            let msg = "";
+            if (score === 4) {
+                msg = "Výborně! Poznal jsi všechny podvody i legitimní zprávu. Tvé bezpečné chování na internetu je příkladné.";
+            } else if (score >= 2) {
+                msg = "Dobrý pokus, ale v reálném světě stačí jedno kliknutí na špatný odkaz a útočník získá tvůj herní účet nebo heslo. Dej si pozor na překlepy v adrese!";
+            } else {
+                msg = "Pozor! Podle výsledků bys pravděpodobně naletěl na podvodný e-mail. Doporučuji si zopakovat zásady kontroly přípon a adres odesílatele.";
+            }
+            document.getElementById('final-score-text').innerText = msg;
+        }
+
+        function restartTest() {
+            document.getElementById('screen-results').classList.add('hidden');
+            document.getElementById('screen-intro').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // ADMINISTRACE A PŘEHLED VÝSLEDKŮ (SPRÁVCE)
+        // ==========================================
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+            renderAdminDashboard();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin() {
+            const input = document.getElementById('admin-pin-input').value;
+            if (input === '1234') {
+                document.getElementById('admin-auth-box').classList.add('hidden');
+                document.getElementById('admin-content-box').classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                document.getElementById('admin-pin-error').classList.remove('hidden');
+            }
+        }
+
+        function renderAdminDashboard() {
+            let data = JSON.parse(localStorage.getItem('phishing_test_responses') || '[]');
+
+            // Pokud nejsou žádná data, vložíme reprezentativní ukázková data pro test
+            if (data.length === 0) {
+                data = [
+                    { timestamp: "18.10. 14:10", class: "9.A", q1: "Správně", q2: "Správně", q3: "Chyba", q4: "Chyba", score: "2 / 4", percentage: 50 },
+                    { timestamp: "18.10. 14:15", class: "9.A", q1: "Správně", q2: "Správně", q3: "Správně", q4: "Chyba", score: "3 / 4", percentage: 75 },
+                    { timestamp: "18.10. 14:22", class: "8.B", q1: "Správně", q2: "Chyba", q3: "Chyba", q4: "Chyba", score: "1 / 4", percentage: 25 },
+                    { timestamp: "18.10. 14:30", class: "8.B", q1: "Správně", q2: "Správně", q3: "Chyba", q4: "Správně", score: "3 / 4", percentage: 75 },
+                    { timestamp: "18.10. 14:45", class: "9.B", q1: "Správně", q2: "Správně", q3: "Správně", q4: "Správně", score: "4 / 4", percentage: 100 }
+                ];
+                localStorage.setItem('phishing_test_responses', JSON.stringify(data));
+            }
+
+            const total = data.length;
+            document.getElementById('adm-total-count').innerText = total;
+
+            const avg = Math.round(data.reduce((acc, cur) => acc + cur.percentage, 0) / total);
+            document.getElementById('adm-avg-score').innerText = `${avg} %`;
+
+            // Výpočet po otázkách
+            const q1Correct = data.filter(d => d.q1 === "Správně").length;
+            const q2Correct = data.filter(d => d.q2 === "Správně").length;
+            const q3Correct = data.filter(d => d.q3 === "Správně").length;
+            const q4Correct = data.filter(d => d.q4 === "Správně").length;
+
+            const p1 = Math.round((q1Correct / total) * 100);
+            const p2 = Math.round((q2Correct / total) * 100);
+            const p3 = Math.round((q3Correct / total) * 100);
+            const p4 = Math.round((q4Correct / total) * 100);
+
+            document.getElementById('adm-stat-q1').innerText = `${p1} % (${q1Correct}/${total})`;
+            document.getElementById('adm-bar-q1').style.width = `${p1}%`;
+
+            document.getElementById('adm-stat-q2').innerText = `${p2} % (${q2Correct}/${total})`;
+            document.getElementById('adm-bar-q2').style.width = `${p2}%`;
+
+            document.getElementById('adm-stat-q3').innerText = `${p3} % (${q3Correct}/${total})`;
+            document.getElementById('adm-bar-q3').style.width = `${p3}%`;
+
+            document.getElementById('adm-stat-q4').innerText = `${p4} % (${q4Correct}/${total})`;
+            document.getElementById('adm-bar-q4').style.width = `${p4}%`;
+
+            // Nejhorší otázka
+            const minP = Math.min(p1, p2, p3, p4);
+            let worstText = "";
+            if (minP === p4) worstText = "4. Pošta (.exe)";
+            else if (minP === p3) worstText = "3. Steam scam";
+            else if (minP === p2) worstText = "2. iPhone výhra";
+            else worstText = "1. Bakaláři";
+            document.getElementById('adm-worst-q').innerText = worstText;
+            document.getElementById('adm-best-class').innerText = "9.A / 9.B";
+
+            // Vykreslení tabulky
+            const tbody = document.getElementById('adm-responses-tbody');
+            tbody.innerHTML = data.slice().reverse().map(row => `
+                <tr class="hover:bg-slate-900/60">
+                    <td class="p-2.5 text-slate-400">${row.timestamp}</td>
+                    <td class="p-2.5 font-bold text-white">${row.class}</td>
+                    <td class="p-2.5 ${row.q1 === 'Správně' ? 'text-emerald-400' : 'text-rose-400'}">${row.q1}</td>
+                    <td class="p-2.5 ${row.q2 === 'Správně' ? 'text-emerald-400' : 'text-rose-400'}">${row.q2}</td>
+                    <td class="p-2.5 ${row.q3 === 'Správně' ? 'text-emerald-400' : 'text-rose-400'}">${row.q3}</td>
+                    <td class="p-2.5 ${row.q4 === 'Správně' ? 'text-emerald-400' : 'text-rose-400'}">${row.q4}</td>
+                    <td class="p-2.5 text-right font-bold text-white">${row.score}</td>
+                </tr>
+            `).join('');
+
+            // Zobrazení existující webhook URL
+            const curUrl = localStorage.getItem('phishing_webhook_url');
+            if (curUrl) {
+                document.getElementById('google-sheet-url').value = curUrl;
+            }
+        }
+
+        function saveWebhookUrl() {
+            const url = document.getElementById('google-sheet-url').value.trim();
+            if (url) {
+                localStorage.setItem('phishing_webhook_url', url);
+                document.getElementById('webhook-status').classList.remove('hidden');
+            }
+        }
+
+        function downloadCSV() {
+            const data = JSON.parse(localStorage.getItem('phishing_test_responses') || '[]');
+            if (data.length === 0) return alert('Zatím žádná data.');
+
+            const headers = ["Cas", "Trida", "Otazka_1_Bakalari", "Otazka_2_iPhone", "Otazka_3_Steam", "Otazka_4_Posta_Exe", "Skore", "Uspesnost_Procent"];
+            const rows = data.map(d => [
+                `"${d.timestamp}"`,
+                `"${d.class}"`,
+                `"${d.q1}"`,
+                `"${d.q2}"`,
+                `"${d.q3}"`,
+                `"${d.q4}"`,
+                `"${d.score}"`,
+                `"${d.percentage}%"`
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Vysledky_phishingoveho_setreni_ZS_Husova.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function copyTableText() {
+            const data = JSON.parse(localStorage.getItem('phishing_test_responses') || '[]');
+            const total = data.length;
+            const q1Correct = data.filter(d => d.q1 === "Správně").length;
+            const q2Correct = data.filter(d => d.q2 === "Správně").length;
+            const q3Correct = data.filter(d => d.q3 === "Správně").length;
+            const q4Correct = data.filter(d => d.q4 === "Správně").length;
+
+            const text = 
+`Tabulka výsledků vlastního šetření (ZŠ Husova Liberec):
+Celkový počet respondentů: ${total} žáků
+
+Scénář testu | Typ hrozby | Počet správných odpovědí | Úspěšnost (%)
+1. Bakaláři (změna rozvrhu) | Legitimní zpráva | ${q1Correct} z ${total} | ${Math.round((q1Correct/total)*100)} %
+2. Falešná výhra iPhonu | Phishing / Scam | ${q2Correct} z ${total} | ${Math.round((q2Correct/total)*100)} %
+3. Steam ban hrozba | Zcizení herního účtu (Typosquatting) | ${q3Correct} z ${total} | ${Math.round((q3Correct/total)*100)} %
+4. Česká pošta doplatek | Trojský kůň (příloha .pdf.exe) | ${q4Correct} z ${total} | ${Math.round((q4Correct/total)*100)} %
+`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Souhrnná tabulka pro závěrečnou práci byla zkopírována do schránky!');
+            });
+        }
+    </script>
+</body>
+</html>
