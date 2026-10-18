@@ -161,21 +161,13 @@
         <!-- 3. OBRAZOVKA: VÝSLEDKY ŽÁKA                -->
         <!-- ========================================== -->
         <div id="screen-results" class="hidden text-center space-y-6">
-            <div class="p-8 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
+            <div class="p-8 sm:p-10 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
                 <div class="inline-block p-3 rounded-full bg-slate-800 text-2xl">🎉</div>
                 <h2 class="text-2xl font-bold text-white">Děkuji za účast ve výzkumu!</h2>
                 <div class="text-4xl font-extrabold text-rose-400 font-mono" id="final-score-display">3 / 4</div>
                 <p class="text-sm text-slate-300 max-w-md mx-auto leading-relaxed" id="final-score-text">
                     Tvé anonymní odpovědi byly bezpečně uloženy a pomohou v praktické části mé závěrečné práce.
                 </p>
-                <div class="pt-4 border-t border-slate-800 flex justify-center space-x-3 text-xs">
-                    <button onclick="restartTest()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium transition-colors">
-                        Zkusit znovu
-                    </button>
-                    <a href="https://kost1al-source.github.io/zaverecna-prace/" class="px-4 py-2 rounded-lg bg-rose-500 hover:bg-rose-400 text-slate-950 font-bold transition-colors">
-                        Zpět na web práce >>
-                    </a>
-                </div>
             </div>
         </div>
 
@@ -204,9 +196,9 @@
 
             <!-- PIN ochrana (pokud ještě nebyl zadán) -->
             <div id="admin-auth-box" class="space-y-3 py-4 text-center max-w-xs mx-auto">
-                <label class="text-xs text-slate-400 font-mono block">Zadej PIN správce (výchozí: 1234):</label>
+                <label class="text-xs text-slate-400 font-mono block">Zadej PIN správce:</label>
                 <div class="flex space-x-2">
-                    <input type="password" id="admin-pin-input" placeholder="PIN" class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-center text-white focus:outline-none focus:border-rose-500 font-mono">
+                    <input type="password" id="admin-pin-input" placeholder="Zadej PIN" onkeydown="if(event.key==='Enter')verifyAdminPin()" class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-sm text-center text-white focus:outline-none focus:border-rose-500 font-mono">
                     <button onclick="verifyAdminPin()" class="px-4 py-2 bg-rose-500 text-slate-950 font-bold rounded-lg text-xs hover:bg-rose-400">Odemknout</button>
                 </div>
                 <span id="admin-pin-error" class="text-rose-400 text-xs hidden">Nesprávný PIN</span>
@@ -614,8 +606,8 @@
         }
 
         function verifyAdminPin() {
-            const input = document.getElementById('admin-pin-input').value;
-            if (input === '1234') {
+            const input = document.getElementById('admin-pin-input').value.trim();
+            if (input === '19112011_Kost1al') {
                 document.getElementById('admin-auth-box').classList.add('hidden');
                 document.getElementById('admin-content-box').classList.remove('hidden');
                 renderAdminDashboard();
